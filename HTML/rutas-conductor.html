@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ruta del Conductor</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+    }
+    #sidebar {
+      width: 320px;
+      background: #111;
+      color: #fff;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #logo {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    #logo img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+    #sidebar h2 {
+      margin-top: 10px;
+      text-align: center;
+    }
+    #sidebar ul {
+      list-style: none;
+      padding: 0;
+      width: 100%;
+    }
+    #sidebar ul li {
+      background: #222;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    #map {
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="sidebar">
+    <div id="logo">
+      <!-- Cambia la ruta logo.png por la tuya -->
+      <img src="../img/Logo.png" alt="Logo Empresa">
+    </div>
+    <h2>Paradas del Conductor</h2>
+    <ul>
+      <li>🚏 Juan Pérez → Calle 80 #45</li>
+      <li>🚏 Ana Gómez → Av. Caracas #120</li>
+      <li>🚏 Luis Torres → Cra 30 #15</li>
+      <li>🚏 María López → Terminal Norte</li>
+    </ul>
+  </div>
+  <div id="map"></div>
+
+  <script>
+    // Inicializar mapa centrado en Bogotá
+    var map = L.map('map').setView([4.711, -74.0721], 12);
+
+    // Capa de mapa base
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Coordenadas de ejemplo de las paradas
+    var paradas = [
+      {nombre: "Juan Pérez", coords: [4.653, -74.083]},
+      {nombre: "Ana Gómez", coords: [4.667, -74.110]},
+      {nombre: "Luis Torres", coords: [4.700, -74.050]},
+      {nombre: "María López", coords: [4.760, -74.030]}
+    ];
+
+    // Agregar marcadores
+    paradas.forEach(p => {
+      L.marker(p.coords).addTo(map).bindPopup("Parada: " + p.nombre);
+    });
+
+    // Dibujar la ruta en orden usando Leaflet Routing Machine
+    L.Routing.control({
+      waypoints: paradas.map(p => L.latLng(p.coords[0], p.coords[1])),
+      routeWhileDragging: false,
+      show: false,
+      addWaypoints: false
+    }).addTo(map);
+  </script>
+</body>
+</html>

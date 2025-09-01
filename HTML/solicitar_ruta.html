@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Solicitar Ruta</title>
+  <style>
+    body {
+      background-color: #e3e3e3;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-container {
+      max-width: 500px;
+      margin: 20px auto;
+      background-color: #0c0c0c;
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .form-container img {
+      display: block;
+      margin: 0 auto 20px;
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="time"] {
+      background-color: #ffffff;
+      color: #000;
+    }
+
+    .form-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.form-row input {
+  flex: 1;
+}
+
+.btn-agregar {
+  background-color: #333;
+  color: white;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  border-radius: 5px;
+  white-space: nowrap;
+  width: auto;
+  flex-shrink: 0; 
+}
+
+    .tabla-empleados {
+      background: white;
+      color: black;
+      width: 100%;
+      margin-top: 15px;
+      border-collapse: collapse;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .tabla-empleados th,
+    .tabla-empleados td {
+      padding: 8px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .btn-enviar {
+      margin-top: 20px;
+      background-color: #1a1a1a;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .error {
+      background-color: #ffcccc;
+      border: 1px solid red;
+    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f4f4f4;
+  color: #ebe3e3;
+}
+
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 25px;
+  background-color: #111;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+nav .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.destacado {
+  background-color: #f7f6f6;
+  color: rgb(22, 19, 19);
+  font-size: 18px;
+  text-align: center;
+  padding: 12px 0;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+
+nav .logo img {
+  height: 100px;
+  width: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #f1ebeb;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+nav ul li a:hover {
+  background-color: #0a0a0a;
+  color: #111;
+}
+
+
+
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">
+      <img src="../img/Logo.png" alt="Logo MJ" />
+      <span class="brand-name">travel safely</span>
+    </div>
+    <ul>
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="nosotros.html" class="active">Nosotros</a></li>
+      <li><a href="../HTML/solicitar_ruta.html">Solicitar Ruta</a></li>
+      <li><a href="../HTML/Registrar_empleado.html">Registrar Empleado</a></li>
+      
+    </ul>
+  </nav>
+
+  <div class="form-container">
+    <img src="../img/mjv.jpeg" alt="MJY Travel Logo">
+    <h2>SOLICITUD DE RUTA</h2>
+
+    <form id="formulario">
+      <label for="empresa">Nombre de Empresa*</label>
+      <input type="text" id="empresa" required>
+
+      <label for="direccion">Dirección de Empresa*</label>
+      <input type="text" id="direccion" required>
+
+      <label for="telefono">Teléfono de Empresa*</label>
+      <input type="text" id="telefono" required>
+
+      <label for="cantidad">Cantidad de Empleados a Solicitar Ruta*</label>
+      <select id="cantidad" required>
+        <option value="">Seleccione</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <!-- Puedes agregar más -->
+      </select>
+
+      <label>Busca Funcionario*</label>
+      <div class="form-row">
+        <input type="text" id="nombre-funcionario" placeholder="Ej: Santiago">
+        <button type="button" class="btn-agregar" onclick="agregarEmpleado()">Agregar</button>
+      </div>
+
+      <table class="tabla-empleados" id="tabla">
+        <thead>
+          <tr>
+            <th>Empleado</th>
+            <th>Dirección</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <label for="hora-llegada">Hora de solicitud de llegada*</label>
+      <input type="time" id="hora-llegada" required>
+
+      <label for="hora-salida">Hora de solicitud de salida*</label>
+      <input type="time" id="hora-salida" required>
+
+      <button type="submit" class="btn-enviar">SOLICITAR</button>
+    </form>
+  </div>
+
+  <script>
+    const tabla = document.querySelector("#tabla tbody");
+    const formulario = document.getElementById("formulario");
+    const nombreFuncionario = document.getElementById("nombre-funcionario");
+    let empleadosAgregados = [];
+
+    function agregarEmpleado() {
+      const nombre = nombreFuncionario.value.trim();
+      if (!nombre) {
+        alert("Por favor escribe un nombre.");
+        return;
+      }
+
+      const direccion = prompt("Ingrese dirección del empleado:");
+      if (!direccion) {
+        alert("Por favor ingrese una dirección válida.");
+        return;
+      }
+
+      // Agregar fila
+      const fila = document.createElement("tr");
+      fila.innerHTML = `<td>${nombre}</td><td>${direccion}</td>`;
+      tabla.appendChild(fila);
+      empleadosAgregados.push({ nombre, direccion });
+
+      nombreFuncionario.value = "";
+    }
+
+    formulario.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      // Validar campos requeridos manualmente (extra)
+      const campos = ["empresa", "direccion", "telefono", "cantidad", "hora-llegada", "hora-salida"];
+      let validos = true;
+
+      campos.forEach(id => {
+        const campo = document.getElementById(id);
+        campo.classList.remove("error");
+        if (!campo.value.trim()) {
+          campo.classList.add("error");
+          validos = false;
+        }
+      });
+
+      if (!validos) {
+        alert("Por favor completa todos los campos obligatorios.");
+        return;
+      }
+
+      if (empleadosAgregados.length === 0) {
+        alert("Debe agregar al menos un funcionario.");
+        return;
+      }
+
+      alert("Formulario enviado correctamente ✅");
+      formulario.reset();
+      tabla.innerHTML = "";
+      empleadosAgregados = [];
+    });
+  </script>
+</body>
+</html>
